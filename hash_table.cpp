@@ -24,7 +24,7 @@ class ChainHT {
             int len = str.length();
             long sum = 0;
             for (int i = 0; i < len; i++) {
-                sum += pow(size, abs(len) - i - 1) * static_cast<int>(str[i]);
+                sum += size * len * static_cast<int>(str[i]);
             }
             long res = pow(size, len) + sum;
             return static_cast<int>(res % ht_size);
@@ -32,7 +32,7 @@ class ChainHT {
 
     public:
         ChainHT (int size) {
-            if (size != 0) {
+            if (size > 0) {
                 this->size = size;
                 table = new Node*[size];
                 for (int i = 0; i < size; i++) {
@@ -61,15 +61,19 @@ class ChainHT {
                 return;
             }
             Node* cur = table[pos];
+            if (cur->key == key) {
+                    cur->val = value;
+                    return;
+                }
             while(cur->next != nullptr) {
                 // update val
-                if (cur->key == key) {
-                    cur->val = value;
+                if (cur->next->key == key) {
+                    cur->next->val = value;
                     return;
                 }
                 cur = cur->next;
             }
-            cur = neo;
+            cur->next = neo;
         }
 
         string* search(string key) {
@@ -87,7 +91,6 @@ class ChainHT {
         }
 
         bool is_duplicate(string key){
-            int pos = hash_func(key, size);
             if (search(key) == nullptr) return 0;
             return 1;
         }
@@ -96,15 +99,16 @@ class ChainHT {
             int max = -1;
             string* val = nullptr;
             for (int i = 0; i < size; i++) {
+                Node* cur = table[i];
                 int count = 0;
-                if (table[i] == nullptr) continue;
-                while (table[i] != nullptr) {
+                if (cur == nullptr) continue;
+                while (cur != nullptr) {
                     count++;
-                    if (count > max && val != &table[i]->val) {
+                    if (count > max && val != &cur->val) {
                         max = count;
-                        val = &table[i]->val;
+                        val = &cur->val;
                     }
-                    table[i] = table[i]->next;
+                    cur = cur->next;
                 }
             }
             return {val, max};
