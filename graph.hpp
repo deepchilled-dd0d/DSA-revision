@@ -85,3 +85,50 @@ class DFS : public Graph {
     void process_edge(int x, int y) override;
 
 };
+
+class Prim : public Graph {
+    private:
+
+    bool intree[MAXV+1];
+    int distance[MAXV+1];
+    int tree_weight = 0;
+
+    public:
+    Prim(graph* g, int is_directed) : Graph(g, is_directed) {};
+
+    void init_search() override;
+
+    void search(int start) override;
+
+    void process_vertex_early(int v) override;
+
+    void process_vertex_late(int v) override;
+
+    using Graph::process_edge;
+
+    void process_edge(edgenode* p, int x, int y);
+};
+
+class Dijkstra : public Graph {
+    private:
+
+    bool intree[MAXV+1];
+    int distance[MAXV+1];
+    int tree_weight = 0;
+
+    public:
+    Dijkstra(graph* g, int is_directed) : Graph(g, is_directed) {};
+
+    void init_search() override;
+
+    void search(int start) override;
+
+    void process_vertex_early(int v) override;
+
+    void process_vertex_late(int v) override;
+
+    using Graph::process_edge;
+
+    void process_edge(edgenode* p, int x, int y);
+};
+
